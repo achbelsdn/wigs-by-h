@@ -125,19 +125,58 @@
     }
   }
 
-  /* Adoucit la navbar : le bundle (gc()) masque le header des 4 px de scroll
-     vers le bas via [data-hidden]{transform:translateY(-100%)}, ce qui le fait
-     sursauter en permanence. On garde l'etat "scrolled" (fond + flou) mais on
-     neutralise le masquage. Supprimer ce bloc pour retrouver l'auto-hide. */
+  /* ---------------------------------------------------------------
+     Comportement de la navbar (variantes 2 + 3 demandees) :
+       - survol du CONTENU (sous la barre)  -> la barre s'efface (350 ms)
+       - 2 s sans mouvement de souris       -> la barre s'efface
+       - souris sur la barre / mouvement    -> elle revient
+     On neutralise au passage le masquage brutal du bundle (seuil 4 px).
+     --------------------------------------------------------------- */
   var soften = document.createElement('style');
   soften.textContent = [
-    '.site-header[data-hidden]:not(:hover){transform:none!important;transition:background-color .3s,box-shadow .3s}',
-    '@media (hover:hover){',
-    '  .site-header{transition:opacity .25s ease,transform .4s var(--ease-out-quint),background-color .3s,box-shadow .3s}',
-    '  .site-header:hover{opacity:0;transform:translateY(-60%)}',
-    '}'
+    '.site-header[data-hidden]{transform:none!important}',
+    '.site-header{transition:opacity .3s ease,background-color .3s,box-shadow .3s}',
+    '.site-header.is-faded{opacity:0;pointer-events:none}'
   ].join('\n');
   document.head.appendChild(soften);
+
+  var nav = host.querySelector('.site-header');
+  /* uniquement la ou il y a une vraie souris : sinon la barre resterait
+     effacee sur mobile/tablette, sans moyen de la faire revenir. */
+  if (nav) {
+    var IDLE_MS = 2000;        /* inactivite de la souris */
+    var CONTENT_MS = 350;      /* survol du contenu */
+    var tIdle = null, tContent = null;
+
+    var showNav = function () {
+      clearTimeout(tContent);
+      nav.classList.remove('is-faded');
+    };
+    var hideNav = function () { nav.classList.add('is-faded'); };
+    var armIdle = function () {
+      clearTimeout(tIdle);
+      tIdle = setTimeout(hideNav, IDLE_MS);
+    };
+
+    document.addEventListener('mousemove', function (e) {
+      clearTimeout(tIdle);
+      if (e.clientY <= (nav.offsetHeight || 84)) {
+        showNav();
+      } else {
+        clearTimeout(tContent);
+        tContent = setTimeout(hideNav, CONTENT_MS);
+      }
+      armIdle();
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
+      clearTimeout(tIdle); clearTimeout(tContent); hideNav();
+    });
+    addEventListener('blur', function () { clearTimeout(tIdle); clearTimeout(tContent); hideNav(); });
+    /* pas de armIdle() au chargement : sur un ecran tactile il n'y a pas de
+       mousemove, la barre resterait donc effacee sans moyen de la rappeler.
+       Le compte a rebours demarre au premier mouvement de souris. */
+  }
 
   /* aria-current sur le lien de la section courante (logo + nav + menu) */
   var links = host.querySelectorAll('a[href]');
