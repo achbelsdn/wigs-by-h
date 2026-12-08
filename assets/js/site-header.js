@@ -33,7 +33,7 @@
   <div class="wrap flex h-[84px] items-center justify-between gap-4">
     <a href="${R}index.html" class="shrink-0" aria-label="Wigs by H, accueil" >
       <span class="inline-flex items-center gap-2.5 sm:gap-3 h-14 sm:h-16 nl-logo">
-<img src="/assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" class="h-full w-auto drop-shadow-[0_2px_8px_rgba(201,162,74,.35)]">
+<img src="${R}assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" class="h-full w-auto drop-shadow-[0_2px_8px_rgba(201,162,74,.35)]">
   </span>
     </a>
     <nav aria-label="Principal" class="hidden xl:block">
@@ -56,10 +56,10 @@
   </div>
 </header>
 <div id="menu" class="menu velvet grain fixed inset-0 z-[60] flex flex-col overflow-hidden xl:hidden" inert role="dialog" aria-modal="true" aria-label="Menu">
-  <img src="/assets/images/brand/profile-450.webp" alt="" class="pointer-events-none absolute -right-16 bottom-0 h-[70%] w-auto opacity-25" aria-hidden="true">
+  <img src="${R}assets/images/brand/profile-450.webp" alt="" class="pointer-events-none absolute -right-16 bottom-0 h-[70%] w-auto opacity-25" aria-hidden="true">
   <div class="wrap relative flex h-[84px] items-center justify-between">
     <span class="inline-flex items-center gap-2.5 sm:gap-3 h-12 sm:h-14">
-<img src="/assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" class="h-full w-auto drop-shadow-[0_2px_8px_rgba(201,162,74,.35)]">
+<img src="${R}assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" class="h-full w-auto drop-shadow-[0_2px_8px_rgba(201,162,74,.35)]">
   </span>
     <button type="button" data-menu-close class="grid size-12 place-items-center rounded-full text-gold-hi ring-1 ring-gold/50 active:scale-95">
       <span class="sr-only">Fermer le menu</span>

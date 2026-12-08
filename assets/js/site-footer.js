@@ -44,10 +44,10 @@
 
   var html = (function (R) {
     return `  <footer class="velvet grain relative overflow-hidden border-t border-gold/30 pt-24 pb-10">
-  <img src="/assets/images/brand/profile-900.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute -right-24 bottom-0 h-[95%] w-auto opacity-[.13] max-lg:hidden">
+  <img src="${R}assets/images/brand/profile-900.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute -right-24 bottom-0 h-[95%] w-auto opacity-[.13] max-lg:hidden">
   <div class="wrap relative">
     <div class="flex flex-col items-center text-center">
-      <img src="/assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" loading="lazy" class="h-28 w-auto">
+      <img src="${R}assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" loading="lazy" class="h-28 w-auto">
       <p class="mt-6 font-script text-[clamp(2.4rem,6vw,4.4rem)] leading-none text-gold-hi">Your Hair, Your Crown</p>
       <div class="rule-gold mt-10 w-full max-w-md"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 size-5">
 <path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8Z" /><path d="M5 19h14" /></svg>
@@ -56,7 +56,7 @@
     <div class="mt-14 grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
       <div>
         <span class="inline-flex items-center gap-2.5 sm:gap-3 h-16">
-<img src="/assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" class="h-full w-auto drop-shadow-[0_2px_8px_rgba(201,162,74,.35)]">
+<img src="${R}assets/images/brand/logo.png?v=4" width="854" height="886" alt="Wigs by H" class="h-full w-auto drop-shadow-[0_2px_8px_rgba(201,162,74,.35)]">
   </span>
         <p class="mt-6 max-w-[42ch] text-[#d9c9de]" >Handmade Wigs | Beauty & Confidence — Perruques faites à la main, prêtes à porter, coiffage de précision et fabrication de perruques. Formation pour débutantes et perfectionnement pour perruquiers confirmés. Depuis notre studio à Calavi, Bénin.</p>
         <div class="mt-6 flex gap-3">
