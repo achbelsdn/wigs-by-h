@@ -126,56 +126,51 @@
   }
 
   /* ---------------------------------------------------------------
-     Comportement de la navbar (variantes 2 + 3 demandees) :
-       - survol du CONTENU (sous la barre)  -> la barre s'efface (350 ms)
-       - 2 s sans mouvement de souris       -> la barre s'efface
-       - souris sur la barre / mouvement    -> elle revient
-     On neutralise au passage le masquage brutal du bundle (seuil 4 px).
+     Navbar : visible a l'arrivee, s'efface quand on defile vers le bas,
+     revient des qu'on remonte (ou qu'on revient en haut de page).
+     Neutralise au passage le masquage brutal du bundle (seuil 4 px).
      --------------------------------------------------------------- */
   var soften = document.createElement('style');
   soften.textContent = [
     '.site-header[data-hidden]{transform:none!important}',
     '.site-header{transition:opacity .3s ease,background-color .3s,box-shadow .3s}',
-    '.site-header.is-faded{opacity:0;pointer-events:none}'
+    '.site-header.is-hidden-nav{opacity:0;pointer-events:none}'
   ].join('\n');
   document.head.appendChild(soften);
 
   var nav = host.querySelector('.site-header');
-  /* uniquement la ou il y a une vraie souris : sinon la barre resterait
-     effacee sur mobile/tablette, sans moyen de la faire revenir. */
   if (nav) {
-    var IDLE_MS = 2000;        /* inactivite de la souris */
-    var CONTENT_MS = 350;      /* survol du contenu */
-    var tIdle = null, tContent = null;
+    var TOP_ALWAYS = 80;   /* en dessous de 80 px de scroll : toujours visible */
+    var START_HIDE = 120;  /* on ne masque pas avant 120 px */
+    var DELTA = 6;         /* seuil anti-tremblement */
+    var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var lastT = 0;
+    var CLS = 'is-hidden-nav';
 
-    var showNav = function () {
-      clearTimeout(tContent);
-      nav.classList.remove('is-faded');
-    };
-    var hideNav = function () { nav.classList.add('is-faded'); };
-    var armIdle = function () {
-      clearTimeout(tIdle);
-      tIdle = setTimeout(hideNav, IDLE_MS);
-    };
+    /* echantillonnage temporel : le site utilise Lenis (defilement lisse),
+       les evenements scroll arrivent par petits increments (2-4 px), donc un
+       seuil par evenement ne declencherait jamais. */
+    var onScroll = function () {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var now = Date.now();
 
-    document.addEventListener('mousemove', function (e) {
-      clearTimeout(tIdle);
-      if (e.clientY <= (nav.offsetHeight || 84)) {
-        showNav();
-      } else {
-        clearTimeout(tContent);
-        tContent = setTimeout(hideNav, CONTENT_MS);
+      if (y <= TOP_ALWAYS || y < START_HIDE) {
+        nav.classList.remove(CLS);
+        lastY = y; lastT = now;
+        return;
       }
-      armIdle();
-    }, { passive: true });
+      if (now - lastT < 100) return;
+      var dy = y - lastY;
+      if (dy > DELTA) nav.classList.add(CLS);
+      else if (dy < -DELTA) nav.classList.remove(CLS);
+      lastY = y; lastT = now;
+    };
 
-    document.addEventListener('mouseleave', function () {
-      clearTimeout(tIdle); clearTimeout(tContent); hideNav();
-    });
-    addEventListener('blur', function () { clearTimeout(tIdle); clearTimeout(tContent); hideNav(); });
-    /* pas de armIdle() au chargement : sur un ecran tactile il n'y a pas de
-       mousemove, la barre resterait donc effacee sans moyen de la rappeler.
-       Le compte a rebours demarre au premier mouvement de souris. */
+    /* le defilement du site passe par Lenis (rAF) : les evenements scroll ne
+       sont pas fiables ici, on echantillonne donc la position par intervalle. */
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setInterval(onScroll, 150);
+    onScroll();
   }
 
   /* aria-current sur le lien de la section courante (logo + nav + menu) */
