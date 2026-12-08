@@ -132,9 +132,14 @@
      --------------------------------------------------------------- */
   var soften = document.createElement('style');
   soften.textContent = [
-    '.site-header[data-hidden]{transform:none!important}',
-    '.site-header{transition:opacity .3s ease,background-color .3s,box-shadow .3s}',
-    '.site-header.is-hidden-nav{opacity:0;pointer-events:none}'
+    /* Le bundle masque la barre des 4 px de scroll : on neutralise sa regle
+       sauf quand c'est NOTRE etat masque qui s'applique. */
+    '.site-header[data-hidden]:not(.is-hidden-nav){transform:none!important}',
+    /* GSAP ecrit "transform" en inline sur le header : on anime donc la
+       propriete "translate" (independante de transform) pour ne pas entrer
+       en conflit. Sortie vers le haut + fondu. */
+    '.site-header{transition:translate .55s cubic-bezier(.22,1,.36,1),opacity .4s ease,background-color .3s,box-shadow .3s,backdrop-filter .3s!important}',
+    '.site-header.is-hidden-nav{translate:0 -110%;opacity:0;pointer-events:none}'
   ].join('\n');
   document.head.appendChild(soften);
 
