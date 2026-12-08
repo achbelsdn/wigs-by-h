@@ -130,7 +130,13 @@
      sursauter en permanence. On garde l'etat "scrolled" (fond + flou) mais on
      neutralise le masquage. Supprimer ce bloc pour retrouver l'auto-hide. */
   var soften = document.createElement('style');
-  soften.textContent = '.site-header[data-hidden]{transform:none!important;transition:background-color .3s,box-shadow .3s}';
+  soften.textContent = [
+    '.site-header[data-hidden]:not(:hover){transform:none!important;transition:background-color .3s,box-shadow .3s}',
+    '@media (hover:hover){',
+    '  .site-header{transition:opacity .25s ease,transform .4s var(--ease-out-quint),background-color .3s,box-shadow .3s}',
+    '  .site-header:hover{opacity:0;transform:translateY(-60%)}',
+    '}'
+  ].join('\n');
   document.head.appendChild(soften);
 
   /* aria-current sur le lien de la section courante (logo + nav + menu) */
