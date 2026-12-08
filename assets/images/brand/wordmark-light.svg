@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 242 626 168" width="626" height="168">
+  <defs>
+    <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="18.0" y1="242.0" x2="362.3" y2="410.0">
+      <stop offset="0" stop-color="#F6E3A1"/>
+      <stop offset=".28" stop-color="#E2B54A"/>
+      <stop offset=".55" stop-color="#C59211"/>
+      <stop offset=".78" stop-color="#E8C46A"/>
+      <stop offset="1" stop-color="#A9780C"/>
+    </linearGradient>
+  </defs>
+  <!-- H stylisé doré, centré et élégant -->
+  <path fill="url(#foil)" fill-opacity="1" d="
+    M 80 260
+    L 80 380
+    L 110 380
+    L 110 335
+    L 230 335
+    L 230 380
+    L 260 380
+    L 260 260
+    L 230 260
+    L 230 305
+    L 110 305
+    L 110 260
+    L 80 260
+    Z
+  "/>
+</svg>

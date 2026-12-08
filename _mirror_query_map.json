@@ -1,0 +1,10 @@
+{
+  "/collection?texture=Bob": "collection/__query__/texture=Bob.html",
+  "/collection?texture=Fringe": "collection/__query__/texture=Fringe.html",
+  "/collection?texture=Layered": "collection/__query__/texture=Layered.html",
+  "/collection?texture=Straight": "collection/__query__/texture=Straight.html",
+  "/collection?texture=Two-tone": "collection/__query__/texture=Two-tone.html",
+  "/journal?category=academy": "journal/__query__/category=academy.html",
+  "/journal?category=hair-tips": "journal/__query__/category=hair-tips.html",
+  "/journal?category=wig-care": "journal/__query__/category=wig-care.html"
+}
